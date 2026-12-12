@@ -1811,6 +1811,11 @@ body.dialog-open {
         margin-bottom: 12px;
     }
 
+    /* keep the J1 frame clear of the top-right mounting hole and fiducial */
+    .portrait {
+        margin-top: 44px;
+    }
+
     .portrait img {
         aspect-ratio: 5 / 6;
     }
