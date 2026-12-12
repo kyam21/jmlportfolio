@@ -1631,26 +1631,45 @@ body.dialog-open {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    /* declared collapse priority: status, name, roles, CTAs → credentials → portrait */
+    /* phone/tablet: the portrait sits beside the role chips, then lede, CTAs, credentials */
     .board {
         display: flex;
         flex-direction: column;
     }
 
     .hero {
+        order: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(116px, 30vw, 220px);
+        grid-template-areas:
+            "status status"
+            "name   name"
+            "roles  photo"
+            "lede   lede"
+            "actions actions";
+        gap: 0 18px;
+        align-items: center;
+    }
+
+    .hero-copy {
         display: contents;
     }
 
-    .hero-copy { order: 1; }
-    .credentials { order: 2; }
-    .portrait { order: 3; }
-    .board > .section:not(.credentials) { order: 4; }
+    .hero .status { grid-area: status; justify-self: start; }
+    .hero h1 { grid-area: name; }
+    .hero .roles { grid-area: roles; align-self: center; }
+    .hero .lede { grid-area: lede; }
+    .hero .hero-actions { grid-area: actions; }
 
     .portrait {
+        grid-area: photo;
         width: 100%;
-        max-width: 360px;
-        margin-top: var(--section-gap);
+        max-width: none;
+        margin-top: 0;
     }
+
+    .credentials { order: 2; }
+    .board > .section:not(.credentials) { order: 4; }
 
     .part-feature,
     .part-wide {
@@ -1875,4 +1894,37 @@ body.dialog-open {
 
 .part.dim .part-media {
     opacity: .3;
+}
+
+/* phones: compact role column so the portrait fits beside it */
+@media (max-width: 640px) {
+    .hero .roles {
+        gap: 10px;
+    }
+
+    .hero .role {
+        gap: 8px;
+        font-size: 1.125rem;
+        line-height: 1.15;
+    }
+
+    .hero .role .chip {
+        display: none;
+    }
+
+    .portrait-frame {
+        padding: 5px;
+    }
+
+    .portrait-frame::after {
+        left: 10px;
+        right: 10px;
+        bottom: -7px;
+        height: 5px;
+        background: repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 11px);
+    }
+
+    .portrait figcaption {
+        display: none;
+    }
 }
