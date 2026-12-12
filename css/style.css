@@ -1903,14 +1903,29 @@ body.dialog-open {
     }
 
     .hero .role {
-        gap: 8px;
+        gap: 7px;
         font-size: 1.125rem;
         line-height: 1.15;
     }
 
+    /* smaller chips on phones so they fit beside the portrait */
     .hero .role .chip {
-        display: none;
+        width: 15px;
+        height: 15px;
+        margin: 0 3px;
+        border-radius: 2px;
     }
+
+    .hero .role .chip::before,
+    .hero .role .chip::after {
+        top: 2px;
+        bottom: 2px;
+        width: 3px;
+        background: repeating-linear-gradient(var(--gold) 0 2px, transparent 2px 3.5px);
+    }
+
+    .hero .role .chip::before { left: -4px; }
+    .hero .role .chip::after { right: -4px; }
 
     .portrait-frame {
         padding: 5px;
