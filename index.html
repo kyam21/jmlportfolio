@@ -5,1308 +5,531 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>John Michael C. Llantino | Computer Engineer</title>
+    <title>John Michael C. Llantino | IT Support &amp; Jr. System Administrator</title>
+    <meta name="description" content="John Michael C. Llantino, Computer Engineering graduate. Available now for IT Support and Junior System Administrator roles, on-site or hybrid, Antipolo City, Rizal. Google IT Support and TESDA NC II certified, published researcher.">
 
-    <meta
-        name="description"
-        content="Portfolio of John Michael C. Llantino — Computer Engineering, IT Support, Software Development, Embedded Systems, and Computer Vision."
-    >
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="John Michael C. Llantino | IT Support &amp; Jr. System Administrator">
+    <meta property="og:description" content="Available now · On-site / hybrid · Antipolo City, Rizal. Google IT Support Professional, TESDA NC II, published in IJRISS.">
+    <meta property="og:image" content="images/me3.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f6f7f5">
 
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- SVG icon set (one stroke weight) -->
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h7"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    </svg>
+
     <!-- =========================
          NAVIGATION
     ========================== -->
 
-    <header class="navbar">
+    <header class="topbar">
+        <div class="topbar-inner">
 
-        <div class="nav-container">
-
-            <a href="#home" class="logo">
-                JML<span>.</span>
+            <a href="#top" class="brand" aria-label="John Michael C. Llantino, back to top">
+                <span class="brand-chip" aria-hidden="true"></span>
+                <span>JML<span class="brand-sub"> · Llantino</span></span>
             </a>
 
-            <nav class="nav-links">
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+                <span>Menu</span>
+            </button>
 
-                <a href="#about">About</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#certifications">Certifications</a>
-                <a href="#contact">Contact</a>
-
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <a href="#credentials"><span class="led" aria-hidden="true"></span>Credentials</a>
+                <a href="#experience"><span class="led" aria-hidden="true"></span>Experience</a>
+                <a href="#projects"><span class="led" aria-hidden="true"></span>Projects &amp; skills</a>
+                <a href="#contact"><span class="led" aria-hidden="true"></span>Contact</a>
             </nav>
 
-            <a
-                href="documents/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="nav-resume"
-            >
+            <a class="btn btn-primary btn-small" href="documents/resume.pdf" target="_blank" rel="noopener">
                 Resume
+                <span class="sr-only">, opens in a new tab</span>
             </a>
 
         </div>
-
     </header>
 
 
-    <main>
+    <main id="main" class="board">
+
+        <span class="hole hole-tl" aria-hidden="true"></span>
+        <span class="hole hole-tr" aria-hidden="true"></span>
+        <span class="fiducial" aria-hidden="true"></span>
 
         <!-- =========================
              HERO
         ========================== -->
 
-        <section id="home" class="hero">
+        <section id="top" class="hero" aria-labelledby="hero-name">
 
-            <div class="hero-content">
+            <div class="hero-copy">
 
-                <p class="eyebrow">
-                    COMPUTER ENGINEERING • IT • TECHNOLOGY
+                <p class="status">
+                    <span class="led led-on" aria-hidden="true"></span>
+                    Available now · On-site / hybrid · Antipolo City, Rizal
                 </p>
 
-                <h1>
-                    Hi, I'm
-                    <span>John Michael.</span>
-                </h1>
+                <h1 id="hero-name">John Michael <span class="nowrap">C. Llantino</span></h1>
 
-                <h2>
-                    I build practical technology solutions.
-                </h2>
+                <ul class="roles" aria-label="Roles I'm applying for, in order of priority">
+                    <li class="role"><span class="chip" aria-hidden="true"></span><span class="ref">U1</span>IT Support</li>
+                    <li class="role"><span class="chip" aria-hidden="true"></span><span class="ref">U2</span>Jr. System Administrator</li>
+                    <li class="role"><span class="chip" aria-hidden="true"></span><span class="ref">U3</span>Developer</li>
+                </ul>
 
-                <p class="hero-description">
-                    Computer Engineering graduate with hands-on experience
-                    in software development, IT support, embedded systems,
-                    computer vision, and system integration.
+                <p class="lede">
+                    Computer Engineering graduate who keeps users and workstations running,
+                    and builds the tools and systems behind them.
                 </p>
 
-                <div class="hero-buttons">
-
-                    <a href="#projects" class="btn btn-primary">
-                        View My Projects
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="documents/resume.pdf" target="_blank" rel="noopener">
+                        View resume
+                        <span class="sr-only">, opens in a new tab</span>
                     </a>
-
-                    <a
-                        href="mailto:llantinojohn@gmail.com"
-                        class="btn btn-secondary"
-                    >
-                        Email Me
-                    </a>
-
-                    <a
-                        href="https://www.linkedin.com/in/llantinojm/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn btn-secondary"
-                    >
-                        LinkedIn
-                    </a>
-
+                    <a class="btn btn-secondary" href="mailto:llantinojohn@gmail.com">llantinojohn@gmail.com</a>
                 </div>
 
             </div>
 
-
-            <!-- Simple profile card -->
-
-            <div class="hero-card">
-
-                <div class="profile-image">
-                    <img src="images/me3.jpg" alt="John Michael C. Llantino">
+            <figure class="portrait">
+                <div class="portrait-frame">
+                    <img src="images/me3.jpg" alt="Portrait of John Michael C. Llantino" width="1706" height="1978" fetchpriority="high">
                 </div>
-
-                <div class="hero-card-info">
-
-                    <p class="card-label">
-                        COMPUTER ENGINEER
-                    </p>
-
-                    <h3>
-                        John Michael C. Llantino
-                    </h3>
-
-                    <p>
-                        IT support, software development, embedded systems,
-                        networking, and computer vision.
-                    </p>
-
-                </div>
-
-            </div>
+                <figcaption><span class="ref">J1</span>B.S. Computer Engineering · EARIST</figcaption>
+            </figure>
 
         </section>
 
 
         <!-- =========================
-             ABOUT
+             CREDENTIALS
         ========================== -->
 
-        <section id="about" class="section about">
+        <section id="credentials" class="section credentials" aria-labelledby="credentials-title">
 
-            <div class="section-heading">
+            <h2 id="credentials-title" class="section-title">Verified credentials</h2>
 
-                <p class="eyebrow">
-                    ABOUT ME
-                </p>
+            <ul class="components">
 
-                <h2>
-                    Building through technology.
-                </h2>
-
-            </div>
-
-            <div class="about-content">
-
-                <div class="about-text">
-
-                    <p>
-                        I am a Computer Engineering graduate with
-                        hands-on experience developing software systems,
-                        working with hardware, and integrating different
-                        technologies into practical solutions. 
-                    </p>
-
-                    <p>
-                        During my internship, I provided hardware and
-                        software troubleshooting, network support,
-                        workstation setup, and technical assistance for
-                        end users while also developing internal systems.
-                    </p>
-                    
-                    <p>
-                        I also developed internal systems including a Leave
-                        System Management application and an Item Tracker,
-                        giving me practical experience turning everyday
-                        business problems into working software solutions.
-                    </p>
-
-                    <p>
-                        My academic work has allowed me to explore the
-                        intersection of software and hardware. My projects
-                        include PAWTECT, a dog registration and monitoring
-                        system using Flask, SQL, Raspberry Pi, and computer
-                        vision, as well as a gesture-enabled Smart Touch Mouse.
-                    </p>
-
-                    <p>
-                        I use AI as a development tool to research, troubleshoot,
-                        prototype, and improve my projects while taking responsibility
-                        for the implementation and testing of the final solution.
-                    </p>
-
-                </div>
-
-
-                <div class="about-details">
-
-                    <div class="detail-item">
-                        <span>Education</span>
-                        <strong>
-                            B.S. Computer Engineering
-                        </strong>
+                <li class="component">
+                    <div class="component-head">
+                        <span class="ref">C1</span>
+                        <span class="led led-on" aria-hidden="true"></span>
                     </div>
+                    <h3>Google IT Support Professional Certificate</h3>
+                    <p class="component-meta">Google · Coursera · ID ZB2MBAEKJH4Z</p>
+                    <a class="verify" href="https://www.coursera.org/account/accomplishments/specialization/ZB2MBAEKJH4Z" target="_blank" rel="noopener">
+                        Verify <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                        <span class="sr-only">Google IT Support Professional Certificate, opens in a new tab</span>
+                    </a>
+                    <span class="pins" aria-hidden="true"></span>
+                </li>
 
-                    <div class="detail-item">
-                        <span>Experience</span>
-                        <strong>
-                            IT Intern
-                        </strong>
+                <li class="component">
+                    <div class="component-head">
+                        <span class="ref">C2</span>
+                        <span class="led led-on" aria-hidden="true"></span>
                     </div>
+                    <h3>National Certificate II, Computer Systems Servicing</h3>
+                    <p class="component-meta">TESDA · Issued 2024 · Valid until 2029</p>
+                    <span class="pins" aria-hidden="true"></span>
+                </li>
 
-                    <div class="detail-item">
-                        <span>Focus</span>
-                        <strong>
-                            IT • Software • Embedded • AI
-                        </strong>
+                <li class="component">
+                    <div class="component-head">
+                        <span class="ref">C3</span>
+                        <span class="led led-on" aria-hidden="true"></span>
                     </div>
+                    <h3>IT Intern, Quikzle Marketing Corp.</h3>
+                    <p class="component-meta">July – September 2025</p>
+                    <a class="verify" href="#experience">See experience</a>
+                    <span class="pins" aria-hidden="true"></span>
+                </li>
 
-                    <div class="detail-item">
-                        <span>Location</span>
-                        <strong>
-                            Antipolo City, Rizal
-                        </strong>
+                <li class="component">
+                    <div class="component-head">
+                        <span class="ref">C4</span>
+                        <span class="led led-on" aria-hidden="true"></span>
                     </div>
+                    <h3>Co-author, peer-reviewed paper in IJRISS</h3>
+                    <p class="component-meta">Smart Reflective Safety Bag for cyclists</p>
+                    <a class="verify" href="https://rsisinternational.org/journals/ijriss/view/enhancing-cyclist-visibility-using-a-smart-reflective-safety-bag-with-automated-light-indicators" target="_blank" rel="noopener">
+                        Read paper <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                        <span class="sr-only">IJRISS publication, opens in a new tab</span>
+                    </a>
+                    <span class="pins" aria-hidden="true"></span>
+                </li>
 
-                </div>
+                <li class="component">
+                    <div class="component-head">
+                        <span class="ref">C5</span>
+                        <span class="led led-on" aria-hidden="true"></span>
+                    </div>
+                    <h3>Google AI Professional Certificate</h3>
+                    <p class="component-meta">Google · Coursera · ID P8WX2ELSCDIK</p>
+                    <a class="verify" href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/P8WX2ELSCDIK" target="_blank" rel="noopener">
+                        Verify <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                        <span class="sr-only">Google AI Professional Certificate, opens in a new tab</span>
+                    </a>
+                    <span class="pins" aria-hidden="true"></span>
+                </li>
 
-            </div>
+            </ul>
+
+            <details class="courses">
+                <summary>Also completed: 4 Google courses in IT support, networking and security</summary>
+                <ul>
+                    <li><a href="https://www.coursera.org/account/accomplishments/records/U1SGL6V14R03" target="_blank" rel="noopener">Technical Support Fundamentals<span class="sr-only">, opens in a new tab</span></a></li>
+                    <li><a href="https://www.coursera.org/account/accomplishments/records/CXY2HF0LPVRI" target="_blank" rel="noopener">The Bits and Bytes of Computer Networking<span class="sr-only">, opens in a new tab</span></a></li>
+                    <li><a href="https://www.coursera.org/account/accomplishments/records/6PI8KJW97D7Z" target="_blank" rel="noopener">Foundations of Cybersecurity<span class="sr-only">, opens in a new tab</span></a></li>
+                    <li><a href="https://www.coursera.org/account/accomplishments/records/WBPVNEMIJCXD" target="_blank" rel="noopener">Play It Safe: Manage Security Risks<span class="sr-only">, opens in a new tab</span></a></li>
+                </ul>
+            </details>
 
         </section>
 
-        <section id="experience" class="section experience">
 
-            <div class="section-heading">
+        <!-- =========================
+             EXPERIENCE
+        ========================== -->
 
-                <p class="eyebrow">
-                    EXPERIENCE
-                </p>
+        <section id="experience" class="section experience" aria-labelledby="experience-title">
 
-                <h2>
-                    Where I've worked.
-                </h2>
+            <h2 id="experience-title" class="section-title">Experience</h2>
 
-            </div>
+            <article class="job">
 
-            <div class="experience-item">
-
-                <div class="experience-header">
-
-                    <div>
-                        <p class="experience-company">
-                            QUIKZLE MARKETING CORP.
-                        </p>
-
-                        <h3>
-                            IT Intern
-                        </h3>
-                    </div>
-
-                    <span>
-                        July 2025 — September 2025
-                    </span>
-
+                <div class="job-head">
+                    <h3>IT Intern <span class="job-at">at Quikzle Marketing Corp.</span></h3>
+                    <p class="job-dates"><time datetime="2025-07">July 2025</time> – <time datetime="2025-09">September 2025</time></p>
                 </div>
 
-                <div class="experience-body">
-
-                    <p>
-                        Provided technical support and assisted with
-                        day-to-day IT operations under the IT Supervisor.
-                    </p>
-
-                    <ul>
-                        <li>
-                            Provided hardware and software troubleshooting,
-                            network support, and technical assistance for
-                            end users.
-                        </li>
-
-                        <li>
-                            Developed internal systems including a Leave
-                            System Management application and Item Tracker.
-                        </li>
-
-                        <li>
-                            Supported workstation setup, software installation,
-                            and other daily IT operations.
+                <div class="job-body">
+                    <ul class="job-duties">
+                        <li>Troubleshot hardware and software problems and gave hands-on technical help to staff, working under the IT Supervisor.</li>
+                        <li>Provided network support and handled daily IT operations.</li>
+                        <li>Set up workstations and installed and configured software.</li>
+                        <li>Built and deployed two internal web tools: an
+                            <button class="text-link" type="button" data-project="item-tracker" aria-haspopup="dialog">Item Tracker</button>
+                            and a
+                            <button class="text-link" type="button" data-project="leave-system" aria-haspopup="dialog">Leave System</button>
+                            (Python, Flask, SQL).
                         </li>
                     </ul>
 
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- =========================
-            PROJECTS
-        ========================== -->
-
-        <section id="projects" class="section projects">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">
-                    PROJECTS
-                </p>
-
-                <h2>
-                    Things I've built.
-                </h2>
-
-                <p>
-                    A collection of academic, engineering, and professional
-                    projects covering software development, embedded systems,
-                    computer vision, and IT solutions.
-                </p>
-
-            </div>
-
-
-            <!-- =========================
-                FEATURED PROJECT
-            ========================== -->
-
-            <article class="project-featured">
-
-                <div class="project-featured-image">
-
-                    <img
-                        src="assets/projects/pawtect/dashboard.jpg"
-                        alt="PAWTECT dashboard"
-                    >
-
-                </div>
-
-
-                <div class="project-featured-content">
-
-                    <span class="project-label">
-                        FEATURED PROJECT · CAPSTONE
-                    </span>
-
-                    <h3>
-                        PAWTECT
-                    </h3>
-
-                    <p class="project-subtitle">
-                        Community-Based Wireless Dog Detection
-                        and Alert System
-                    </p>
-
-                    <p>
-                        A community-based dog detection and alert system
-                        designed to register local dogs and identify
-                        roaming registered or stray dogs using computer
-                        vision and wireless communication.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>Python</span>
-                        <span>Flask</span>
-                        <span>SQL</span>
-                        <span>Raspberry Pi</span>
-                        <span>Computer Vision</span>
-                        <span>LoRa</span>
-
-                    </div>
-
-                    <button
-                        class="project-button"
-                        data-project="pawtect"
-                    >
-                        View Project →
-                    </button>
-
+                    <ul class="pads pads-static" aria-label="Skills used">
+                        <li>Hardware &amp; software troubleshooting</li>
+                        <li>End-user support</li>
+                        <li>Network support</li>
+                        <li>Workstation setup</li>
+                        <li>Software installation</li>
+                        <li>Python · Flask · SQL</li>
+                    </ul>
                 </div>
 
             </article>
 
-
-            <!-- =========================
-                PROJECT GRID
-            ========================== -->
-
-            <div class="project-grid">
-
-
-                <!-- SMART REFLECTIVE SAFETY BAG -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img
-                            src="assets/projects/smart-safety-bag/main.jpg"
-                            alt="Smart Reflective Safety Bag"
-                        >
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-label">
-                            ACADEMIC PROJECT
-                        </span>
-
-                        <h3>
-                            Smart Reflective Safety Bag
-                        </h3>
-
-                        <p>
-                            A wearable cyclist safety system designed
-                            to improve visibility using automated light
-                            indicators, ambient-light detection, and
-                            braking detection.
-                        </p>
-
-                        <div class="project-tags">
-
-                            <span>ESP32</span>
-                            <span>MPU6050</span>
-                            <span>LDR</span>
-                            <span>BLE</span>
-
-                        </div>
-
-                        <button
-                            class="project-link"
-                            data-project="smart-safety-bag"
-                        >
-                            View Project →
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <!-- ITEM TRACKER -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img
-                            src="assets/projects/item-tracker/main.jpg"
-                            alt="Item Tracker"
-                        >
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-label">
-                            INTERNSHIP · QUIKZLE MARKETING CORP.
-                        </span>
-
-                        <h3>
-                            Item Tracker
-                        </h3>
-
-                        <p>
-                            A web-based item tracking and management
-                            system developed during my IT internship.
-                        </p>
-
-                        <div class="project-tags">
-
-                            <span>Python</span>
-                            <span>Flask</span>
-                            <span>SQL</span>
-
-                        </div>
-
-                        <button
-                            class="project-link"
-                            data-project="item-tracker"
-                        >
-                            View Project →
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <!-- LEAVE SYSTEM -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img
-                            src="assets/projects/leave-system/main.jpg"
-                            alt="Leave System Management"
-                        >
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-label">
-                            INTERNSHIP · QUIKZLE MARKETING CORP.
-                        </span>
-
-                        <h3>
-                            Leave System Management
-                        </h3>
-
-                        <p>
-                            A web-based system developed during my IT
-                            internship to support employee leave management
-                            and record keeping.
-                        </p>
-
-                        <div class="project-tags">
-
-                            <span>Python</span>
-                            <span>Flask</span>
-                            <span>SQL</span>
-
-                        </div>
-
-                        <button
-                            class="project-link"
-                            data-project="leave-system"
-                        >
-                            View Project →
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <!-- BARANGAY CENSUS -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img
-                            src="assets/projects/barangay-census/main.png"
-                            alt="Barangay Population Census System"
-                        >
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-label">
-                            ACADEMIC PROJECT
-                        </span>
-
-                        <h3>
-                            Barangay Population Census System
-                        </h3>
-
-                        <p>
-                            A population census system developed to
-                            organize resident and household information.
-                        </p>
-
-                        <div class="project-tags">
-
-                            <span>Python</span>
-                            <span>SQL</span>
-                            <span>Database</span>
-
-                        </div>
-
-                        <button
-                            class="project-link"
-                            data-project="barangay-census"
-                        >
-                            View Project →
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <!-- SMART TOUCH MOUSE -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img
-                            src="assets/projects/smart-touch-mouse/main.jpg"
-                            alt="Smart Touch Mouse"
-                        >
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-label">
-                            ACADEMIC PROJECT
-                        </span>
-
-                        <h3>
-                            Smart Touch Mouse
-                        </h3>
-
-                        <p>
-                            A custom mouse prototype integrating a laptop
-                            touchpad to support touch and gesture-based
-                            interaction.
-                        </p>
-
-                        <div class="project-tags">
-
-                            <span>Arduino</span>
-                            <span>Touchpad</span>
-                            <span>HID</span>
-
-                        </div>
-
-                        <button
-                            class="project-link"
-                            data-project="smart-touch-mouse"
-                        >
-                            View Project →
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <!-- AUTOMATIC AIR COOLING -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img
-                            src="assets/projects/automatic-air-cooling/main.jpg"
-                            alt="Automatic Air Cooling"
-                        >
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-label">
-                            ACADEMIC PROJECT
-                        </span>
-
-                        <h3>
-                            Automatic Air Cooling System
-                        </h3>
-
-                        <p>
-                            An automated temperature and humidity monitoring
-                            and cooling system using sensors and threshold-
-                            based control.
-                        </p>
-
-                        <div class="project-tags">
-
-                            <span>Arduino Nano</span>
-                            <span>DHT11</span>
-                            <span>LCD</span>
-
-                        </div>
-
-                        <button
-                            class="project-link"
-                            data-project="air-cooling"
-                        >
-                            View Project →
-                        </button>
-
-                    </div>
-
-                </article>
-
-            </div>
-
         </section>
 
 
         <!-- =========================
-             SKILLS
+             PROJECTS + SKILL BUS
         ========================== -->
 
-        <section id="skills" class="section skills">
+        <section id="projects" class="section projects" aria-labelledby="projects-title">
 
-            <div class="section-heading">
+            <h2 id="projects-title" class="section-title">Projects and the skills behind them</h2>
+            <p class="section-intro">Pick a skill to see where I used it, or open a project for the full write-up and evidence.</p>
 
-                <p class="eyebrow">
-                    TECHNICAL SKILLS
-                </p>
+            <div class="bench">
 
-                <h2>
-                    Tools & technologies.
-                </h2>
+                <aside class="skill-bus" aria-labelledby="skills-title">
+                    <h3 id="skills-title" class="bus-title">Skills</h3>
 
-            </div>
+                    <div class="bus-group" role="group" aria-label="Development">
+                        <p class="bus-label" aria-hidden="true">Development</p>
+                        <button class="skill" type="button" data-skill="python" aria-pressed="false">Python</button>
+                        <button class="skill" type="button" data-skill="flask" aria-pressed="false">Flask</button>
+                        <button class="skill" type="button" data-skill="sql" aria-pressed="false">SQL databases</button>
+                        <button class="skill" type="button" data-skill="web" aria-pressed="false">HTML, CSS, JavaScript</button>
+                        <button class="skill" type="button" data-skill="cpp" aria-pressed="false">C / C++</button>
+                    </div>
 
+                    <div class="bus-group" role="group" aria-label="Embedded and AI">
+                        <p class="bus-label" aria-hidden="true">Embedded &amp; AI</p>
+                        <button class="skill" type="button" data-skill="raspberry-pi" aria-pressed="false">Raspberry Pi</button>
+                        <button class="skill" type="button" data-skill="esp32" aria-pressed="false">ESP32</button>
+                        <button class="skill" type="button" data-skill="arduino" aria-pressed="false">Arduino</button>
+                        <button class="skill" type="button" data-skill="sensors" aria-pressed="false">Sensors &amp; control</button>
+                        <button class="skill" type="button" data-skill="cv" aria-pressed="false">Computer vision</button>
+                        <button class="skill" type="button" data-skill="ml" aria-pressed="false">Machine learning</button>
+                        <button class="skill" type="button" data-skill="wireless" aria-pressed="false">Wireless (LoRa, BLE)</button>
+                    </div>
 
-            <div class="skills-grid">
+                    <div class="bus-group">
+                        <p class="bus-label">Also trained in</p>
+                        <ul class="pads pads-static">
+                            <li>SolidWorks</li>
+                            <li>AutoCAD</li>
+                            <li>CNC</li>
+                            <li>Microprocessors</li>
+                            <li>Prompt engineering</li>
+                        </ul>
+                    </div>
 
-                <div class="skill-group">
-
-                    <h3>
-                        Development
-                    </h3>
-
-                    <p>
-                        Python
-                    </p>
-
-                    <p>
-                        SQL
-                    </p>
-
-                    <p>
-                        HTML
-                    </p>
-                    
-                    <p>
-                        CSS
-                    </p>
-
-                    <p>
-                        JavaScript
-                    </p>
-
-                    <p>
-                        Flask
-                    </p>
-
-                    <p>
-                        C++
-                    </p>
-
-                </div>
+                    <p class="bus-status" role="status" aria-live="polite"></p>
+                </aside>
 
 
-                <div class="skill-group">
+                <div class="parts">
 
-                    <h3>
-                        Systems & IT
-                    </h3>
+                    <!-- FEATURED: PAWTECT -->
+                    <article class="part part-feature" data-project="pawtect" data-skills="python flask sql web raspberry-pi cv ml wireless">
 
-                    <p>
-                        Hardware Troubleshooting
-                    </p>
+                        <figure class="part-media">
+                            <img src="assets/projects/pawtect/hardware.jpg" alt="Exploded view of the PAWTECT edge node: Raspberry Pi Zero 2W, camera, LoRa HAT and cooling fan inside a 3D-printed case, mounted on a street post" width="396" height="366" loading="lazy">
+                        </figure>
 
-                    <p>
-                        Software Troubleshooting
-                    </p>
+                        <div class="part-body">
+                            <h3><span class="ref">U4</span>PAWTECT</h3>
+                            <p class="part-meta">Capstone · Team of 4 · Computer vision on the edge</p>
+                            <p>A community dog detection and alert system. A camera node spots dogs, sends them over LoRa to a hub that matches them against registered owners, and alerts the owner or local authority by SMS.</p>
 
-                    <p>
-                        Network Configuration
-                    </p>
+                            <table class="spec">
+                                <caption>Measured results (30 trials)</caption>
+                                <tbody>
+                                    <tr><th scope="row">Dog detection accuracy, on a Raspberry Pi Zero 2W</th><td>90.2%</td></tr>
+                                    <tr><th scope="row">Detection precision</th><td>92.7%</td></tr>
+                                    <tr><th scope="row">Individual dog recognition, 15 registered dogs</th><td>86.2%</td></tr>
+                                </tbody>
+                            </table>
 
-                    <p>
-                        Computer Networking
-                    </p>
+                            <p class="part-role"><strong>My part:</strong> web app, database, computer-vision workflow, system integration.</p>
 
-                    <p>
-                        Computer Systems Servicing
-                    </p>
+                            <button class="part-open" type="button" data-project="pawtect" aria-haspopup="dialog">Open project<span class="sr-only">: PAWTECT</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        </div>
 
-                </div>
-
-
-                <div class="skill-group">
-
-                    <h3>
-                        Embedded & AI
-                    </h3>
-
-                    <p>
-                        Raspberry Pi
-                    </p>
-
-                    <p>
-                        Embedded Systems
-                    </p>
-
-                    <p>
-                        Computer Vision
-                    </p>
-
-                    <p>
-                        Machine Learning
-                    </p>
-
-                </div>
+                    </article>
 
 
-                <div class="skill-group">
+                    <!-- SMART REFLECTIVE SAFETY BAG (published) -->
+                    <article class="part" data-project="smart-safety-bag" data-skills="esp32 sensors wireless cpp">
 
-                    <h3>
-                        Design & Engineering
-                    </h3>
+                        <figure class="part-media">
+                            <img src="assets/projects/smart-safety-bag/main.jpg" alt="Project team presenting the Smart Reflective Safety Bag" width="2048" height="1536" loading="lazy">
+                        </figure>
 
-                    <p>
-                        SolidWorks
-                    </p>
+                        <div class="part-body">
+                            <h3><span class="ref">U5</span>Smart Reflective Safety Bag</h3>
+                            <p class="part-meta"><span class="badge">Published · IJRISS</span> Embedded · Wearable</p>
+                            <p>A cyclist's bag that lights itself: an ESP32 reads an accelerometer to detect braking and a light sensor to switch on indicators automatically in low light.</p>
+                            <button class="part-open" type="button" data-project="smart-safety-bag" aria-haspopup="dialog">Open project<span class="sr-only">: Smart Reflective Safety Bag</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        </div>
 
-                    <p>
-                        AutoCAD
-                    </p>
+                    </article>
 
-                    <p>
-                        Microprocessors
-                    </p>
 
-                    <p>
-                        CNC
-                    </p>
+                    <!-- SMART TOUCH MOUSE -->
+                    <article class="part" data-project="smart-touch-mouse" data-skills="arduino esp32 wireless cpp">
 
-                    <p>
-                        Prompt Engineering 
-                    </p>
+                        <figure class="part-media">
+                            <img src="assets/projects/smart-touch-mouse/main.jpg" alt="SmartTouch ClickPad Mouse prototype: a laptop touchpad mounted on a 3D-printed mouse body, wired to a breadboard" width="1080" height="1366" loading="lazy">
+                        </figure>
+
+                        <div class="part-body">
+                            <h3><span class="ref">U6</span>Smart Touch Mouse</h3>
+                            <p class="part-meta">Academic · Human interface device</p>
+                            <p>A mouse whose buttons are replaced by a full-width touchpad, with gestures to switch between devices.</p>
+                            <button class="part-open" type="button" data-project="smart-touch-mouse" aria-haspopup="dialog">Open project<span class="sr-only">: Smart Touch Mouse</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- ITEM TRACKER -->
+                    <article class="part" data-project="item-tracker" data-skills="python flask sql web">
+
+                        <figure class="part-media">
+                            <img src="assets/projects/item-tracker/main.jpg" alt="Item Tracker web app in use at a Quikzle workstation" width="468" height="220" loading="lazy">
+                        </figure>
+
+                        <div class="part-body">
+                            <h3><span class="ref">U7</span>Item Tracker</h3>
+                            <p class="part-meta">Internship · Quikzle Marketing Corp.</p>
+                            <p>An internal web app for tracking and managing company items, built and deployed during my internship.</p>
+                            <button class="part-open" type="button" data-project="item-tracker" aria-haspopup="dialog">Open project<span class="sr-only">: Item Tracker</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- LEAVE SYSTEM -->
+                    <article class="part" data-project="leave-system" data-skills="python flask sql web">
+
+                        <figure class="part-media">
+                            <img src="assets/projects/leave-system/leave-proof.jpg" alt="Leave System annual summary screen open on an office workstation" width="2048" height="1536" loading="lazy">
+                        </figure>
+
+                        <div class="part-body">
+                            <h3><span class="ref">U8</span>Leave System</h3>
+                            <p class="part-meta">Internship · Quikzle Marketing Corp.</p>
+                            <p>An internal web app for employee leave records, credits and annual summaries, built and deployed during my internship.</p>
+                            <button class="part-open" type="button" data-project="leave-system" aria-haspopup="dialog">Open project<span class="sr-only">: Leave System</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- AUTOMATIC AIR COOLING -->
+                    <article class="part" data-project="air-cooling" data-skills="arduino sensors cpp">
+
+                        <div class="part-media part-media-empty" aria-hidden="true">
+                            <span class="footprint"></span>
+                            <span class="footprint-label">Sensor + PWM fan control</span>
+                        </div>
+
+                        <div class="part-body">
+                            <h3><span class="ref">U9</span>Automatic Air Cooling</h3>
+                            <p class="part-meta">Academic · Team of 6 · Embedded control</p>
+                            <p>An Arduino Nano reads temperature and humidity, computes the heat index and runs a fan once it reaches 35 °C.</p>
+                            <button class="part-open" type="button" data-project="air-cooling" aria-haspopup="dialog">Open project<span class="sr-only">: Automatic Air Cooling</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- BARANGAY CENSUS -->
+                    <article class="part" data-project="barangay-census" data-skills="python sql">
+
+                        <figure class="part-media">
+                            <img src="assets/projects/barangay-census/main.png" alt="Barangay Population Census System screen" width="913" height="514" loading="lazy">
+                        </figure>
+
+                        <div class="part-body">
+                            <h3><span class="ref">U10</span>Barangay Census System</h3>
+                            <p class="part-meta">Academic · Database application</p>
+                            <p>A system for organizing resident and household records for a barangay population census.</p>
+                            <button class="part-open" type="button" data-project="barangay-census" aria-haspopup="dialog">Open project<span class="sr-only">: Barangay Census System</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        </div>
+
+                    </article>
 
                 </div>
 
             </div>
 
         </section>
-        
-        <!-- =========================
-        CERTIFICATIONS
-        ========================== -->
 
-        <section id="certifications" class="section certifications">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">
-                    CERTIFICATIONS
-                </p>
-
-                <h2>
-                    Always learning.
-                </h2>
-
-                <p>
-                    Professional training and certifications I've completed
-                    across IT support, networking, cybersecurity, AI, and
-                    computer systems servicing.
-                </p>
-
-            </div>
-
-
-            <div class="certification-list">
-
-                <!-- Google IT Support Professional -->
-
-                <article class="certification-card featured-cert">
-
-                    <div class="certification-icon">
-                        G
-                    </div>
-
-                    <div class="certification-info">
-
-                        <span class="certification-issuer">
-                            GOOGLE
-                        </span>
-
-                        <h3>
-                            Google IT Support Professional Certificate
-                        </h3>
-
-                        <p>
-                            Credential ID: ZB2MBAEKJH4Z
-                        </p>
-
-                        <a
-                            href="https://www.coursera.org/account/accomplishments/specialization/ZB2MBAEKJH4Z"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="credential-link"
-                        >
-                            View Credential 
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Google AI Professional -->
-
-                <article class="certification-card featured-cert">
-
-                    <div class="certification-icon">
-                        G
-                    </div>
-
-                    <div class="certification-info">
-
-                        <span class="certification-issuer">
-                            GOOGLE
-                        </span>
-
-                        <h3>
-                            Google AI Professional
-                        </h3>
-
-                        <p>
-                            Credential ID: P8WX2ELSCDIK
-                        </p>
-
-                        <a
-                            href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/P8WX2ELSCDIK"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="credential-link"
-                        >
-                            View Credential 
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Technical Support Fundamentals -->
-
-                <article class="certification-card">
-
-                    <div class="certification-icon">
-                        G
-                    </div>
-
-                    <div class="certification-info">
-
-                        <span class="certification-issuer">
-                            GOOGLE
-                        </span>
-
-                        <h3>
-                            Technical Support Fundamentals
-                        </h3>
-
-                        <p>
-                            IT Support
-                        </p>
-
-                        <a
-                            href="https://www.coursera.org/account/accomplishments/records/U1SGL6V14R03"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="credential-link"
-                        >
-                            View Credential 
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- The Bits and Bytes of Computer Networking -->
-
-                <article class="certification-card">
-
-                    <div class="certification-icon">
-                        G
-                    </div>
-
-                    <div class="certification-info">
-
-                        <span class="certification-issuer">
-                            GOOGLE
-                        </span>
-
-                        <h3>
-                            The Bits and Bytes of Computer Networking
-                        </h3>
-
-                        <p>
-                            Computer Networking
-                        </p>
-
-                        <a
-                            href="https://www.coursera.org/account/accomplishments/records/CXY2HF0LPVRI"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="credential-link"
-                        >
-                            View Credential 
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Foundations of Cybersecurity -->
-
-                <article class="certification-card">
-
-                    <div class="certification-icon">
-                        G
-                    </div>
-
-                    <div class="certification-info">
-
-                        <span class="certification-issuer">
-                            GOOGLE
-                        </span>
-
-                        <h3>
-                            Foundations of Cybersecurity
-                        </h3>
-
-                        <p>
-                            Cybersecurity
-                        </p>
-
-                        <a
-                            href="https://www.coursera.org/account/accomplishments/records/6PI8KJW97D7Z"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="credential-link"
-                        >
-                            View Credential 
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Play It Safe: Manage Security Risks -->
-
-                <article class="certification-card">
-
-                    <div class="certification-icon">
-                        G
-                    </div>
-
-                    <div class="certification-info">
-
-                        <span class="certification-issuer">
-                            GOOGLE
-                        </span>
-
-                        <h3>
-                            Play It Safe: Manage Security Risks
-                        </h3>
-
-                        <p>
-                            Cybersecurity
-                        </p>
-
-                        <a
-                            href="https://www.coursera.org/account/accomplishments/records/WBPVNEMIJCXD"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="credential-link"
-                        >
-                            View Credential 
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- TESDA NC II -->
-
-                <article class="certification-card">
-
-                    <div class="certification-icon tesda">
-                T
-                    </div>
-
-                    <div class="certification-info">
-
-                        <span class="certification-issuer">
-                            TESDA
-                        </span>
-
-                        <h3>
-                            National Certificate II —
-                            Computer Systems Servicing
-                        </h3>
-
-                        <p>
-                            Issued 2024 • Expires 2029
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-            </div>
-
-        </section>
 
         <!-- =========================
              CONTACT
         ========================== -->
 
-        <section id="contact" class="section contact">
+        <section id="contact" class="section contact" aria-labelledby="contact-title">
 
-            <div class="contact-content">
+            <div class="contact-card">
 
-                <p class="eyebrow">
-                    GET IN TOUCH
+                <h2 id="contact-title">Hiring for IT support or a junior sysadmin role?</h2>
+
+                <p class="status">
+                    <span class="led led-on" aria-hidden="true"></span>
+                    Available now · On-site / hybrid · Antipolo City, Rizal
                 </p>
 
-                <h2>
-                    Let's connect.
-                </h2>
+                <div class="contact-email">
+                    <a class="email-address" href="mailto:llantinojohn@gmail.com">llantinojohn@gmail.com</a>
+                    <button class="btn btn-secondary btn-small copy-email" type="button" data-copy="llantinojohn@gmail.com">
+                        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                        <span class="copy-label">Copy email</span>
+                    </button>
+                </div>
 
-                <p>
-                    I'm open to opportunities where I can apply my
-                    technical skills, continue learning, and contribute
-                    to meaningful technology projects.
-                </p>
-
-                <div class="contact-links">
-
-                    <a href="mailto:llantinojohn@gmail.com">
-                        Email
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="documents/resume.pdf" target="_blank" rel="noopener">
+                        Download resume
+                        <span class="sr-only">, opens in a new tab</span>
                     </a>
-
-                    <a
-                        href="https://www.linkedin.com/in/llantinojm/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        LinkedIn
+                    <a class="btn btn-secondary" href="https://www.linkedin.com/in/llantinojm/" target="_blank" rel="noopener">
+                        LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                        <span class="sr-only">, opens in a new tab</span>
                     </a>
-
                 </div>
 
             </div>
 
         </section>
 
+        <span class="hole hole-bl" aria-hidden="true"></span>
+        <span class="hole hole-br" aria-hidden="true"></span>
+
     </main>
 
 
-    <!-- =========================
-         FOOTER
-    ========================== -->
-
-    <footer>
-
-        <p>
-            © 2026 John Michael C. Llantino
-        </p>
-
-        <p>
-            Built with HTML, CSS & JavaScript.
-        </p>
-
+    <footer class="footer">
+        <p>© 2026 John Michael C. Llantino</p>
+        <p><a href="mailto:llantinojohn@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/llantinojm/" target="_blank" rel="noopener">LinkedIn<span class="sr-only">, opens in a new tab</span></a> · <a href="documents/resume.pdf" target="_blank" rel="noopener">Resume<span class="sr-only">, opens in a new tab</span></a></p>
     </footer>
 
 
-<!-- =========================
-     PROJECT MODAL
-========================== -->
+    <!-- =========================
+         PROJECT DIALOG
+    ========================== -->
 
-<div
-    class="project-modal"
-    id="project-modal"
-    aria-hidden="true"
->
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
 
-    <div class="project-modal-overlay"></div>
-
-    <div
-        class="project-modal-content"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-    >
-
-        <button
-            class="modal-close"
-            id="modal-close"
-            aria-label="Close project"
-        >
-            ×
-        </button>
-
-
-        <!-- PROJECT HEADER -->
-
-        <div class="modal-header">
-
-            <span
-                class="project-label"
-                id="modal-label"
-            >
-                PROJECT
-            </span>
-
-            <h2 id="modal-title">
-                Project Title
-            </h2>
-
-            <p
-                class="modal-subtitle"
-                id="modal-subtitle"
-            >
-                Project subtitle
-            </p>
-
-        </div>
-
-
-        <!-- PROJECT GALLERY -->
-
-        <div
-            class="project-gallery"
-            id="modal-gallery"
-        >
-        </div>
-
-
-        <!-- PROJECT DESCRIPTION -->
-
-        <div class="modal-section">
-
-            <h3>
-                About the Project
-            </h3>
-
-            <p id="modal-description">
-            </p>
-
-        </div>
-
-
-        <!-- CONTRIBUTION -->
-
-        <div
-            class="modal-section"
-            id="modal-contribution-section"
-        >
-
-            <h3>
-                My Contribution
-            </h3>
-
-            <p id="modal-contribution">
-            </p>
-
-        </div>
-
-
-        <!-- TECHNOLOGIES -->
-
-        <div class="modal-section">
-
-            <h3>
-                Technologies
-            </h3>
-
-            <div
-                class="project-tags"
-                id="modal-technologies"
-            >
+        <div class="dialog-bar">
+            <p class="dialog-ref" id="dialog-ref"></p>
+            <div class="dialog-nav">
+                <button class="icon-btn" type="button" id="dialog-prev" aria-label="Previous project">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+                </button>
+                <button class="icon-btn" type="button" id="dialog-next" aria-label="Next project">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </button>
+                <button class="icon-btn icon-btn-close" type="button" id="dialog-close" aria-label="Close project">
+                    <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+                </button>
             </div>
+        </div>
+
+        <div class="dialog-body">
+
+            <header class="dialog-head">
+                <h2 id="dialog-title"></h2>
+                <p class="dialog-subtitle" id="dialog-subtitle"></p>
+                <p class="part-meta" id="dialog-meta"></p>
+            </header>
+
+            <div class="dialog-gallery" id="dialog-gallery"></div>
+
+            <div class="dialog-sections" id="dialog-sections"></div>
 
         </div>
 
+    </dialog>
 
-        <!-- RESOURCES -->
-
-        <div
-            class="modal-section"
-            id="modal-resources-section"
-        >
-
-            <h3>
-                Project Evidence
-            </h3>
-
-            <div
-                class="project-resources"
-                id="modal-resources"
-            >
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<script src="js/script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 
