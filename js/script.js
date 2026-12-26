@@ -286,8 +286,186 @@
         part.addEventListener("focusout", off);
     });
 
+    /* Live board: a chosen skill sends a signal along copper traces to its projects.
+       Wide screens draw the traces; on narrow screens each match lights as it scrolls into view. */
+
+    const bench = $(".bench");
+    const partsGrid = $(".parts");
+    const skillPanel = $(".skill-bus");
+    const wideBench = window.matchMedia("(min-width: 1021px)");
+    const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    let traceLayer = null;
+    let traces = [];
+    let traceSource = null;
+    let traceTimers = [];
+    let arrivalObserver = null;
+
+    function tracePath(button, part) {
+        const origin = bench.getBoundingClientRect();
+        const from = button.getBoundingClientRect();
+        const panelRight = skillPanel.getBoundingClientRect().right - origin.left;
+        const blocked = skillButtons.some(other => {
+            const box = other.getBoundingClientRect();
+            return other !== button && box.left >= from.right && Math.abs(box.top - from.top) < 4;
+        });
+
+        const trunk = (panelRight + partsGrid.offsetLeft) / 2;
+        const left = part.offsetLeft;
+        const raised = part.classList.contains("match") ? 3 : 0;
+        const entry = part.offsetTop + 23.5 - raised;     /* the copper stub on each card */
+
+        /* leave from the side, or slip through the gap under the row when another skill is in the way */
+        const start = blocked
+            ? `M${from.right - origin.left - 14} ${from.bottom - origin.top}V${from.bottom - origin.top + 3}`
+            : `M${from.right - origin.left} ${from.top + from.height / 2 - origin.top}`;
+
+        /* second-column cards are reached through the gaps between cards */
+        return left > partsGrid.offsetLeft + 4
+            ? `${start}H${trunk}V${part.offsetTop - 13}H${left - 10}V${entry}H${left}`
+            : `${start}H${trunk}V${entry}H${left}`;
+    }
+
+    function addTrace(className, d) {
+        const path = document.createElementNS(SVG_NS, "path");
+        path.setAttribute("class", className);
+        path.setAttribute("pathLength", "1");
+        path.setAttribute("d", d);
+        traceLayer.append(path);
+        return path;
+    }
+
+    function clearTraces() {
+        traceTimers.forEach(clearTimeout);
+        traceTimers = [];
+        if (arrivalObserver) arrivalObserver.disconnect();
+        arrivalObserver = null;
+        if (traceLayer) traceLayer.replaceChildren();
+        traces = [];
+        traceSource = null;
+        parts.forEach(part => part.classList.remove("waiting", "signal"));
+        skillButtons.forEach(button => button.classList.remove("signal"));
+    }
+
+    function sendSignal(button, targets, arrive) {
+        if (!wideBench.matches) return;
+
+        if (!traceLayer) {
+            traceLayer = document.createElementNS(SVG_NS, "svg");
+            traceLayer.setAttribute("class", "traces");
+            traceLayer.setAttribute("aria-hidden", "true");
+            bench.append(traceLayer);
+        }
+
+        traceSource = button;
+        targets.forEach((part, index) => {
+            const d = tracePath(button, part);
+            const line = addTrace("trace", d);
+            const trace = { part, paths: [line] };
+            traces.push(trace);
+
+            if (calmMotion.matches) {
+                arrive(part);
+                return;
+            }
+
+            const length = line.getTotalLength();
+            const timing = {
+                duration: Math.min(1100, 320 + length * .6),
+                delay: index * 90,
+                easing: "cubic-bezier(.3, 0, .2, 1)",
+                fill: "both"
+            };
+            const spark = 16 / length;
+            const pulse = addTrace("trace-signal", d);
+            trace.paths.push(pulse);
+
+            line.animate([
+                { strokeDasharray: "1 1", strokeDashoffset: 1 },
+                { strokeDasharray: "1 1", strokeDashoffset: 0 }
+            ], timing);
+            pulse.animate([
+                { strokeDasharray: `${spark} 2`, strokeDashoffset: spark },
+                { strokeDasharray: `${spark} 2`, strokeDashoffset: spark - 1 }
+            ], timing);
+
+            traceTimers.push(setTimeout(() => {
+                pulse.remove();
+                trace.paths = [line];
+                arrive(part);
+            }, timing.duration + timing.delay));
+        });
+    }
+
+    /* the skill panel is sticky, so the traces follow it while the page scrolls */
+    let traceFrame = 0;
+    function followPanel() {
+        if (!traceSource || traceFrame) return;
+        traceFrame = requestAnimationFrame(() => {
+            traceFrame = 0;
+            if (!traceSource) return;
+            traces.forEach(({ part, paths }) => {
+                const d = tracePath(traceSource, part);
+                paths.forEach(path => path.setAttribute("d", d));
+            });
+        });
+    }
+
+    window.addEventListener("scroll", followPanel, { passive: true });
+    if (bench && "ResizeObserver" in window) new ResizeObserver(followPanel).observe(bench);
+    wideBench.addEventListener("change", () => {
+        const pressed = skillButtons.find(b => b.getAttribute("aria-pressed") === "true");
+        clearTraces();
+        if (pressed) connect(pressed);
+    });
+
+    function connect(button) {
+        const matches = parts.filter(part => part.classList.contains("match"));
+        const arrive = part => part.classList.remove("waiting");
+
+        if (wideBench.matches) {
+            matches.forEach(part => part.classList.add("waiting"));
+            sendSignal(button, matches, arrive);
+        } else if ("IntersectionObserver" in window && !calmMotion.matches) {
+            matches.forEach(part => part.classList.add("waiting"));
+            arrivalObserver = new IntersectionObserver(entries => {
+                entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
+                    arrivalObserver.unobserve(target);
+                    traceTimers.push(setTimeout(arrive, 180, target));
+                });
+            }, { rootMargin: "0px 0px -30% 0px" });
+            matches.forEach(part => arrivalObserver.observe(part));
+        }
+    }
+
+    /* once per visit to the section, show the idea without selecting anything */
+    let demoDone = false;
+    function endDemo() {
+        demoDone = true;
+        demoObserver?.disconnect();
+    }
+
+    const demoObserver = "IntersectionObserver" in window && skillPanel && skillButtons.length
+        ? new IntersectionObserver(entries => {
+            if (demoDone || !entries.some(entry => entry.isIntersecting)) return;
+            endDemo();
+            if (!wideBench.matches || calmMotion.matches) return;
+
+            const button = skillButtons[0];
+            button.classList.add("signal");
+            sendSignal(button, parts.filter(part => skillsOf(part).includes(button.dataset.skill)),
+                part => part.classList.add("signal"));
+            traceTimers.push(setTimeout(clearTraces, 3200));
+        }, { threshold: .4 })
+        : null;
+    demoObserver?.observe(skillPanel);
+
     skillButtons.forEach(button => {
         button.addEventListener("click", () => {
+            endDemo();
+            clearTraces();
+
             const wasPressed = button.getAttribute("aria-pressed") === "true";
             skillButtons.forEach(b => b.setAttribute("aria-pressed", "false"));
 
@@ -307,6 +485,8 @@
                 part.classList.toggle("dim", !uses);
                 if (uses) count += 1;
             });
+
+            connect(button);
 
             if (busStatus) {
                 const label = button.textContent.trim();

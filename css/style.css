@@ -1943,3 +1943,67 @@ body.dialog-open {
         display: none;
     }
 }
+
+
+/* ---------- Live board: copper traces from a skill to its projects ---------- */
+
+.bench {
+    position: relative;
+}
+
+.traces {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.trace,
+.trace-signal {
+    fill: none;
+    stroke-linejoin: round;
+}
+
+.trace {
+    stroke: var(--copper);
+    stroke-width: 2.5;
+}
+
+.trace-signal {
+    stroke: var(--led);
+    stroke-width: 6;
+}
+
+/* a match keeps its LED off until the signal arrives; hover and focus still light it at once */
+.part.waiting:not(:hover):not(:focus-within)::after {
+    background: var(--led-off);
+}
+
+.part.waiting:not(:hover):not(:focus-within)::before {
+    opacity: .35;
+    width: 28px;
+}
+
+.part.waiting:not(:hover):not(:focus-within) {
+    outline-color: transparent;
+}
+
+/* first-view demonstration: lights only, nothing is selected or faded */
+.part.signal::after,
+.skill.signal::before {
+    background: var(--led);
+}
+
+.skill.signal {
+    border-color: var(--ink);
+    background: var(--gold-wash);
+}
+
+@media print {
+    .traces {
+        display: none;
+    }
+}
